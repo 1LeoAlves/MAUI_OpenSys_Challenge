@@ -1,0 +1,31 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ExploradorDePaises.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ExploradorDePaises.Views.MainPage"
+             Title="Países">
+
+    <ContentPage.BindingContext>
+        <vm:CountriesViewModel />
+    </ContentPage.BindingContext>
+
+    <CollectionView ItemsSource="{Binding Countries}"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedCountry, Mode=TwoWay}">
+        <CollectionView.Behaviors>
+            <toolkit:EventToCommandBehavior EventName="SelectionChanged"
+                                        Command="{Binding CountrySelectedCommand}" />
+        </CollectionView.Behaviors>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid Padding="10" ColumnDefinitions="70,*">
+                    <Image Source="{Binding Flags.Png}" HeightRequest="40" WidthRequest="60"/>
+                    <VerticalStackLayout Grid.Column="1" Padding="10,0">
+                        <Label Text="{Binding Name.Common}" FontAttributes="Bold"/>
+                        <Label Text="{Binding Capital[0]}" FontSize="Small"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

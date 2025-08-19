@@ -1,0 +1,44 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExploradorDePaises.Views.CountryDetailsPage"
+             Title="Detalhes do País">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Image Source="{Binding FlagUrl}" 
+                   HeightRequest="200"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding CountryName}" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding CountryOfficialName}" 
+                   FontSize="16" 
+                   TextColor="Gray" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="Capital:" FontAttributes="Bold"/>
+            <Label Text="{Binding Capital}" />
+
+            <Label Text="Região:" FontAttributes="Bold"/>
+            <Label Text="{Binding Region}" />
+
+            <Label Text="Moedas:" FontAttributes="Bold"/>
+            <CollectionView ItemsSource="{Binding Currencies}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="{Binding Name}" />
+                            <Label Text="{Binding Symbol}" TextColor="Gray"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
